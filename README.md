@@ -5,7 +5,7 @@ Web application for generating images from prompts and editing images with refer
 ## Requirements
 
 - Python 3.13 or newer.
-- Node.js 24.17.0 and npm 11.13.0 (managed with nvm).
+- Node.js 24.17.0 (managed with nvm).
 - OpenAI API account with API key and available credits.
 
 ## Setup
@@ -35,8 +35,10 @@ Start the Flask API in one terminal:
 Start Vite in another terminal:
 
 ```bash
-nvm use && npm run dev
+npm run dev
 ```
+
+The npm commands automatically switch to the Node.js version in `.nvmrc` using nvm.
 
 Open the HTTPS URL printed by Vite. Vite proxies `/api` requests to Flask.
 
@@ -47,10 +49,20 @@ To trust the development certificate on a phone, install `~/.vite-plugin-mkcert/
 Run the Python and JavaScript unit test suites together:
 
 ```bash
-nvm use && npm test
+npm test
 ```
 
 This uses the project virtual environment created by `./setup.sh`.
+
+## Preview the application
+
+Run the preview build locally:
+
+```bash
+npm run preview
+```
+
+This builds separate preview assets in `dist-preview/`, preserving the production build in `dist/`.
 
 ## Material Design icons
 
@@ -62,7 +74,7 @@ This uses the project virtual environment created by `./setup.sh`.
 Build the Vue interface:
 
 ```bash
-nvm use && npm run build
+npm run build
 ```
 
 Run the local production server:

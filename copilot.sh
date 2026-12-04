@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 # Activate the project's development environment.
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "$0")" && pwd -P)"

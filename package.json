@@ -1,22 +1,18 @@
 {
   "name": "gpt-image",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Local Vue 3/Vite web app with Flask backend for OpenAI Images API",
   "engines": {
-    "node": "^24.17.0",
-    "npm": "11.13.0"
+    "node": "^24.17.0"
   },
   "scripts": {
-    "predev": "node ./scripts/check-npm-version.js",
-    "dev": "vite --host 0.0.0.0",
-    "prebuild": "node ./scripts/check-npm-version.js",
-    "build": "vite build",
-    "pretest": "node ./scripts/check-npm-version.js",
-    "test": ".venv/bin/python -m unittest discover -s tests && node --test",
-    "preview": "vite preview --host 127.0.0.1",
-    "prepreview": "node ./scripts/check-npm-version.js"
+    "dev": "bash ./run-with-node.sh vite --host 0.0.0.0",
+    "build": "bash ./run-with-node.sh vite build",
+    "test": ".venv/bin/python -m unittest discover -s tests && bash ./run-with-node.sh node --test",
+    "prepreview": "bash ./run-with-node.sh vite build --mode preview --outDir dist-preview",
+    "preview": "bash ./run-with-node.sh vite preview --host 127.0.0.1 --outDir dist-preview"
   },
   "dependencies": {
     "maska": "^3.2.2",

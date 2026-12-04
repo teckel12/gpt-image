@@ -20,12 +20,6 @@ if [[ "$(node --version)" != "v${expected_node_version}" ]]; then
     exit 1
 fi
 
-expected_npm_version="$(node -p 'require("./package.json").engines.npm')"
-if [[ "$(npm --version)" != "$expected_npm_version" ]]; then
-    print -u2 "npm $expected_npm_version is required."
-    exit 1
-fi
-
 python_cmd=""
 for candidate in python3 ${(k)commands}; do
     if [[ "$candidate" != python3 && "$candidate" != python3.<-> ]]; then

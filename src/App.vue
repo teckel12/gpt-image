@@ -497,6 +497,12 @@ import NumericStepper from "./components/NumericStepper.vue";
 const MAX_EDGE = 3840;
 const MIN_PIXELS = 655360;
 const MAX_PIXELS = 3686400;
+const BACKEND_UNAVAILABLE_ERROR = import.meta.env.MODE === "production"
+  ? "Backend not available."
+  : "Backend not available. Start the backend with ./backend.sh.";
+const BACKEND_CONNECTION_ERROR = import.meta.env.MODE === "production"
+  ? BACKEND_UNAVAILABLE_ERROR
+  : "Could not connect to the Flask API. Start ./backend.sh, then reload the page.";
 const SUPPORTED_IMAGE_EXTENSIONS = new Set(["png", "jpg", "jpeg", "webp", "gif"]);
 const INTEGER_FIELD_CONFIG = {
   outputCompression: { min: 1, max: 100, step: 1, mask: "###" },
@@ -775,9 +781,7 @@ export default {
     try {
       const response = await fetch("/api/options");
       if (!response.ok) {
-        throw new Error(
-          `Backend not available. Start the backend with ./backend.sh.`,
-        );
+        throw new Error(BACKEND_UNAVAILABLE_ERROR);
       }
       const options = await response.json();
       this.models = options.models;
@@ -790,7 +794,7 @@ export default {
     } catch (error) {
       this.error =
         error instanceof TypeError
-          ? "Could not connect to the Flask API. Start ./backend.sh, then reload the page."
+          ? BACKEND_CONNECTION_ERROR
           : error.message;
     } finally {
       this.loadingOptions = false;
